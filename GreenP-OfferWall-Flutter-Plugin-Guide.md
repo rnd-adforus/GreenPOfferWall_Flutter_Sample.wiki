@@ -7,7 +7,7 @@
 
 ##  바로가기
 1. [Android: AndroidManifest.xml 권한 설정](#chapter-1)
-2. [Android: HTTP 트래픽 설정](#chapter-2)
+2. [Android: http 통신 예외처리](#chapter-2)
 3. [Android: Application ID 설정](#chapter-3)
 4. [iOS: Podfile 설정](#chapter-4)
 5. [iOS: 광고 추적 권한](#chapter-5)
@@ -16,9 +16,6 @@
 8. [Flutter: Plugin 사용법](#chapter-8)
 9. [파라미터 콜백 설정](#chapter-9)
 
-
-
- 
 
 ## 1. Android: AndroidManifest.xml 권한 설정 <a id="chapter-1"></a>
 개인 식별과 리워드 적립을 위해 아래의 권한이 필요합니다. 권한 설정이 되지 않는 경우 SDK를 사용할 수 없습니다.
@@ -41,6 +38,7 @@
 	... 
 <application/>
 ```
+
 앱의 보안을 위해 HTTP 프로토콜을 허용하지 않고자 하시는 경우 usesCleartextTraffic 을 false 로 변경 후 network_security_config.xml 에 아래의 도메인을 예외사항으로 추가해주세요.
 (허용이 필요한 도메인의 목록은 예고없이 추가/삭제 될 수 있습니다.)
 
@@ -50,7 +48,6 @@
 <domain includeSubdomains="true">decaffeine.net</domain> 
 <domain includeSubdomains="true">adboost.co.kr</domain>
 ```
-
 
 ***
 
@@ -71,8 +68,6 @@ Google Offerwall SDK를 사용하여 AdMob 광고를 표시하려면, AndroidMan
 <manifest>
 
 ```
-
-
 
 ## 4.iOS: Podfile 설정 <a id="chapter-4"></a>
 
@@ -108,7 +103,6 @@ end
 * Apple은 적절한 설명이 없으면 앱을 거부할 수 있음
 
 ***
-
 
 ## 6.iOS: http 통신 예외처리 <a id="chapter-6"></a>
 
@@ -343,9 +337,7 @@ GADApplicationIdentifier키 값에 Application Id를 입력하세요. (앱별 Ap
 <br>
 </details>
 
-
 ***
-
 
 ## 8.Flutter: Plugin 사용법 <a id="chapter-8"></a>
 
@@ -398,7 +390,6 @@ greenpSdkManager.navigateToOfferWall();
 * 오퍼월 이동하는 함수입니다 `greenpSdkManager.navigateToOfferWall();`
 
 ***
-
 
 ## 9.파라미터 콜백 설정 <a id="chapter-9"></a>
 > 광고 참여가 정상적으로 완료된 경우, 매체사에서 등록 하신 콜백 URL로 암호화키를 전송해 드립니다.
