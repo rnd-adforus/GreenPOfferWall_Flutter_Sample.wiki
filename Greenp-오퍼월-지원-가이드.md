@@ -1,5 +1,3 @@
-# Greenp 오퍼월 지원 가이드
-
 ## 기본 요건
 * Flutter SDK 3.13.1 이상
 * 권장사항: Flutter SDK 3.27.1 이상
