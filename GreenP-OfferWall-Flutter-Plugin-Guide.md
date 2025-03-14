@@ -107,7 +107,7 @@ end
 ## 6. Flutter: Plugin 사용법 <a id="chapter-6"></a>
 
 `pubspec.yaml`에 플러그인 추가하기
-
+* `adforus_greenp_plugin` 버전:  [최신 버전 알아보기](https://pub.dev/packages/adforus_greenp_plugin/changelog) 
 ```
 dependencies:
   adforus_greenp_plugin: ^1.0.4
@@ -168,7 +168,7 @@ greenpSdkManager.navigateToOfferWall();
 오퍼월 UI 내에 Admob 광고는 Admob Mediation Adapter SDK 중 일부를 포함합니다.
 Admob 광고 게시를 위해 프로젝트의 `dependencies` 내에 `adforus_uad_adapter` 를 작성해주세요.
 
-* `adforus_uad_adapter` 버전:  [최신 버전 알아보기](https://pub.dev/packages/adforus_uad_adapter) 
+* `adforus_uad_adapter` 버전:  [최신 버전 알아보기](https://pub.dev/packages/adforus_uad_adapter/changelog) 
 
 ```
 dependencies:
