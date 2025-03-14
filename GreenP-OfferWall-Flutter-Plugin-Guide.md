@@ -53,9 +53,9 @@
 ***
 
 ## 3. Android: Application ID 설정 <a id="chapter-3"></a>
-이 설정은 `adforus_uad_adapter: ^1.0.0`을 추가한 경우에만 필수입니다.
+이 설정은 `adforus_uad_adapter`을 추가한 경우에만 필수입니다.
 
-Google Offerwall SDK를 사용하여 AdMob 광고를 표시하려면, AndroidManifest.xml에 AdMob Application ID를 추가해야 합니다, 이 설정을 하지 않으면 앱이 실행되지 않습니다. 만약 `adforus_uad_adapter: ^1.0.0`을 추가하지 않았다면, 이 설정은 필요하지 않습니다
+Google Offerwall SDK를 사용하여 AdMob 광고를 표시하려면, AndroidManifest.xml에 AdMob Application ID를 추가해야 합니다, 이 설정을 하지 않으면 앱이 실행되지 않습니다. 만약 `adforus_uad_adapter`을 추가하지 않았다면, 이 설정은 필요하지 않습니다
 
 ```xml
 <manifest>
@@ -123,7 +123,7 @@ end
 ```
 
 ## 7. iOS: Application ID 설정 및 광고 최적화 설정 <a id="chapter-7"></a>
-이 설정은 `adforus_uad_adapter: ^1.0.0`을 추가한 경우에만 필수입니다.
+이 설정은 `adforus_uad_adapter`을 추가한 경우에만 필수입니다.
 GADApplicationIdentifier키 값에 Application Id를 입력하세요. (앱별 Application ID를 Adforus 운영팀에 문의해주세요.)
 
 ```xml
@@ -405,7 +405,7 @@ Google Admob 오퍼월 사용하기에 필수 플러긴 추가하기
 
 ```
 dependencies:
-  adforus_uad_adapter: ^1.0.0
+  adforus_uad_adapter: ^1.0.1
 
 ```
 
