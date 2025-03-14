@@ -14,7 +14,8 @@
 6. [iOS: http 통신 예외처리](#chapter-6)
 7. [iOS: Application ID 설정 및 광고 최적화 설정](#chapter-7)
 8. [Flutter: Plugin 사용법](#chapter-8)
-9. [파라미터 콜백 설정](#chapter-9)
+9. [Flutter: UAD Adapter 사용법](#chapter-9)
+10. [파라미터 콜백 설정](#chapter-10)
 
 
 ## 1. Android: AndroidManifest.xml 권한 설정 <a id="chapter-1"></a>
@@ -27,7 +28,7 @@
 <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE"/> 
 ```
 
-## 2.Android: HTTP 트래픽 설정 <a id="chapter-2"></a>
+## 2. Android: HTTP 트래픽 설정 <a id="chapter-2"></a>
 그린피 SDK 에서는 HTTPS 를 사용하고 있지 않습니다. 따라서 SDK의 AndroidManifest.xml 을 통해 아래의 내용을 포함하고 있습니다.
 (그린피에서는 많은 광고사를 실시간으로 연동하고 있어 여러 도메인이 추가/삭제 될 수 있습니다. 가급적 모든 HTTP 트래픽의 허용을 권장드립니다.)
 
@@ -51,7 +52,7 @@
 
 ***
 
-## 3.Android: Application ID 설정 <a id="chapter-3"></a>
+## 3. Android: Application ID 설정 <a id="chapter-3"></a>
 이 설정은 `adforus_uad_adapter: ^1.0.0`을 추가한 경우에만 필수입니다.
 
 Google Offerwall SDK를 사용하여 AdMob 광고를 표시하려면, AndroidManifest.xml에 AdMob Application ID를 추가해야 합니다, 이 설정을 하지 않으면 앱이 실행되지 않습니다. 만약 `adforus_uad_adapter: ^1.0.0`을 추가하지 않았다면, 이 설정은 필요하지 않습니다
@@ -69,7 +70,7 @@ Google Offerwall SDK를 사용하여 AdMob 광고를 표시하려면, AndroidMan
 
 ```
 
-## 4.iOS: Podfile 설정 <a id="chapter-4"></a>
+## 4. iOS: Podfile 설정 <a id="chapter-4"></a>
 
 BUILD_LIBRARY_FOR_DISTRIBUTION 설정을 post_install do |installer|에 적용하고, 값을 YES로 설정해야 합니다. 이 설정이 올바르게 되어 있지 않으면 iOS 앱이 시작할 때 크래시가 발생합니다
 
@@ -85,7 +86,7 @@ end
 
 ```
 
-## 5.iOS: 광고 추적 권한 <a id="chapter-5"></a>
+## 5. iOS: 광고 추적 권한 <a id="chapter-5"></a>
 
 * iOS 14 이상에서는 NSUserTrackingUsageDescription 키가 앱의 Info.plist 파일에 반드시 포함되어야 합니다. 이 키는 앱이 사용자의 트래킹 데이터를 수집하거나 추적하려는 목적을 사용자에게 명확히 설명하는 데 필요합니다. 만약 이 항목이 Info.plist 파일에 없다면, 앱은 앱 스토어에 제출될 때 거부될 수 있습니다.
 ```xml
@@ -104,7 +105,7 @@ end
 
 ***
 
-## 6.iOS: http 통신 예외처리 <a id="chapter-6"></a>
+## 6. iOS: http 통신 예외처리 <a id="chapter-6"></a>
 
 이 코드는 iOS의 App Transport Security (ATS) 설정을 수정하여, 특정 도메인(greenp.kr)에 대해 HTTP 통신을 허용하는 예외처리입니다. 기본적으로 ATS는 HTTPS만 허용하지만, 이 설정을 통해 HTTP 연결을 허용할 수 있습니다. 보안상 주의가 필요하며, 특정 도메인에만 예외를 적용합니다.
 
@@ -121,7 +122,8 @@ end
 </dict>
 ```
 
-## 7.iOS: Application ID 설정 및 광고 최적화 설정 <a id="chapter-7"></a>
+## 7. iOS: Application ID 설정 및 광고 최적화 설정 <a id="chapter-7"></a>
+이 설정은 `adforus_uad_adapter: ^1.0.0`을 추가한 경우에만 필수입니다.
 GADApplicationIdentifier키 값에 Application Id를 입력하세요. (앱별 Application ID를 Adforus 운영팀에 문의해주세요.)
 
 ```xml
@@ -339,7 +341,17 @@ GADApplicationIdentifier키 값에 Application Id를 입력하세요. (앱별 Ap
 
 ***
 
-## 8.Flutter: Plugin 사용법 <a id="chapter-8"></a>
+## 8. Flutter: Plugin 사용법 <a id="chapter-8"></a>
+
+pubspec.yaml에 플러그인 추가하기
+
+```
+dependencies:
+  adforus_greenp_plugin: ^1.0.4
+
+```
+
+### Plugin 초기화 
 
 ```dart
 
@@ -350,9 +362,6 @@ GreenpSdkManager greenpSdkManager = GreenpSdkManager();
 ```
 * `import 'package:greenp_plugin/greenp_plugin.dart';` 이 코드는 플러그인을 임포트하는 줄입니다. 
 * `GreenpSdkManager greenpSdkManager = GreenpSdkManager();` 를 초기화하여 SDK를 설정합니다
-
-
-### Plugin 초기화 방법
 * `greenpSdkManager.initGreenpSDK` Plugin 초기화 함수 실행합니다
 
 ```dart
@@ -391,7 +400,18 @@ greenpSdkManager.navigateToOfferWall();
 
 ***
 
-## 9.파라미터 콜백 설정 <a id="chapter-9"></a>
+## 9. Flutter: UAD Adapter 사용법 <a id="chapter-9"></a>
+Google Admob 오퍼월 사용하기에 필수 플러긴 추가하기
+
+```
+dependencies:
+  adforus_uad_adapter: ^1.0.0
+
+```
+
+***
+
+## 10. 파라미터 콜백 설정 <a id="chapter-10"></a>
 > 광고 참여가 정상적으로 완료된 경우, 매체사에서 등록 하신 콜백 URL로 암호화키를 전송해 드립니다.
 > <pre><b>CallBack url : 매체사 URL</b></pre>
 > <pre><b>Method : GET or POST (기본은 GET 방식이나 요청시 POST 방식으로도 가능합니다.</b></pre>
