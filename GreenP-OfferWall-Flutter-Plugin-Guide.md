@@ -12,10 +12,9 @@
 4. [iOS: Podfile 설정](#chapter-4)
 5. [iOS: 광고 추적 권한](#chapter-5)
 6. [iOS: http 통신 예외처리](#chapter-6)
-7. [(Optional) iOS: Application ID 설정 및 광고 최적화 설정](#chapter-7)
-8. [Flutter: Plugin 사용법](#chapter-8)
-9. [Flutter: UAD Adapter 사용법](#chapter-9)
-10. [파라미터 콜백 설정](#chapter-10)
+7. [Flutter: Plugin 사용법](#chapter-7)
+8. [(Optional) iOS: Application ID 설정 및 광고 최적화 설정](#chapter-8)
+9. [파라미터 콜백 설정](#chapter-9)
 
 
 ## 1. Android: AndroidManifest.xml 권한 설정 <a id="chapter-1"></a>
@@ -138,7 +137,80 @@ end
 </dict>
 ```
 
-## 7. (Optional) iOS: Application ID 설정 및 광고 최적화 설정 <a id="chapter-7"></a>
+***
+
+## 7. Flutter: Plugin 사용법 <a id="chapter-7"></a>
+
+`pubspec.yaml`에 플러그인 추가하기
+
+```
+dependencies:
+  adforus_greenp_plugin: ^1.0.4
+
+```
+
+### Plugin 초기화 
+
+```dart
+
+import 'package:greenp_plugin/greenp_plugin.dart
+
+GreenpSdkManager greenpSdkManager = GreenpSdkManager();
+
+```
+* `import 'package:greenp_plugin/greenp_plugin.dart';` 이 코드는 플러그인을 임포트하는 줄입니다. 
+* `GreenpSdkManager greenpSdkManager = GreenpSdkManager();` 를 초기화하여 SDK를 설정합니다
+* `greenpSdkManager.initGreenpSDK` Plugin 초기화 함수 실행합니다
+
+```dart
+
+greenpSdkManager.initGreenpSDK(
+      appCode: Platform.isIOS ? GREENP_IOS_APP_CODE : GREENP_AOS_APP_CODE,
+      userId: USER_ID,
+      onFailed: (error) {
+        print("Initialize Error $error");
+      },
+    );
+```
+
+### greenpSdkManager.initGreenpSDK 함수 필수 값
+
+* `appCode` `GREENP_IOS_APP_CODE` 또는 `GREENP_AOS_APP_CODE` 
+* `userId` `USER_ID` 사용자 아이디 값입니다
+* `onFailed`는 플러그인 초기화 실패 시 실행되는 함수입니다. 오류 메시지를 확인하기 위해 값을 반환합니다
+
+※ 유저 구분값 생성 규칙
+1. 각각의 유저별 고유한 값을 이용해야 합니다.
+2. 개인정보 및 ADID는 사용할 수 없습니다. ( 암호화 후 사용 가능 )
+3. 한글, 특수문자, 공백은 반드시 URL 인코딩 후 사용하셔야 합니다.
+
+### 오퍼월 이동하기
+
+```dart
+
+greenpSdkManager.navigateToOfferWall();
+
+```
+
+* 플러그인 초기화에 성공하면 오퍼월 페이지로 이동할 수 있습니다. 실패한 경우 이동이 불가능합니다.
+* 오퍼월로 이동되지 않는 경우, 플러그인이 정상적으로 초기화되었는지 확인하는 것이 중요합니다.
+* 오퍼월 이동하는 함수입니다 `greenpSdkManager.navigateToOfferWall();`
+
+***
+
+## 9. Flutter: UAD Adapter 사용법 <a id="chapter-8"></a>
+Google Admob 오퍼월 사용하기에 필수 플러긴 추가하기
+
+```
+dependencies:
+  adforus_uad_adapter: ^1.0.1
+
+```
+
+***
+
+
+## 8. (Optional) iOS: Application ID 설정 및 광고 최적화 설정 <a id="chapter-8"></a>
 
 <details><br>
 <summary><b>더보기</summary>
@@ -370,79 +442,8 @@ GADApplicationIdentifier키 값에 Application Id를 입력하세요. (앱별 Ap
 <br>
 </details>
 
-***
 
-## 8. Flutter: Plugin 사용법 <a id="chapter-8"></a>
-
-`pubspec.yaml`에 플러그인 추가하기
-
-```
-dependencies:
-  adforus_greenp_plugin: ^1.0.4
-
-```
-
-### Plugin 초기화 
-
-```dart
-
-import 'package:greenp_plugin/greenp_plugin.dart
-
-GreenpSdkManager greenpSdkManager = GreenpSdkManager();
-
-```
-* `import 'package:greenp_plugin/greenp_plugin.dart';` 이 코드는 플러그인을 임포트하는 줄입니다. 
-* `GreenpSdkManager greenpSdkManager = GreenpSdkManager();` 를 초기화하여 SDK를 설정합니다
-* `greenpSdkManager.initGreenpSDK` Plugin 초기화 함수 실행합니다
-
-```dart
-
-greenpSdkManager.initGreenpSDK(
-      appCode: Platform.isIOS ? GREENP_IOS_APP_CODE : GREENP_AOS_APP_CODE,
-      userId: USER_ID,
-      onFailed: (error) {
-        print("Initialize Error $error");
-      },
-    );
-```
-
-### greenpSdkManager.initGreenpSDK 함수 필수 값
-
-* `appCode` `GREENP_IOS_APP_CODE` 또는 `GREENP_AOS_APP_CODE` 
-* `userId` `USER_ID` 사용자 아이디 값입니다
-* `onFailed`는 플러그인 초기화 실패 시 실행되는 함수입니다. 오류 메시지를 확인하기 위해 값을 반환합니다
-
-※ 유저 구분값 생성 규칙
-1. 각각의 유저별 고유한 값을 이용해야 합니다.
-2. 개인정보 및 ADID는 사용할 수 없습니다. ( 암호화 후 사용 가능 )
-3. 한글, 특수문자, 공백은 반드시 URL 인코딩 후 사용하셔야 합니다.
-
-### 오퍼월 이동하기
-
-```dart
-
-greenpSdkManager.navigateToOfferWall();
-
-```
-
-* 플러그인 초기화에 성공하면 오퍼월 페이지로 이동할 수 있습니다. 실패한 경우 이동이 불가능합니다.
-* 오퍼월로 이동되지 않는 경우, 플러그인이 정상적으로 초기화되었는지 확인하는 것이 중요합니다.
-* 오퍼월 이동하는 함수입니다 `greenpSdkManager.navigateToOfferWall();`
-
-***
-
-## 9. Flutter: UAD Adapter 사용법 <a id="chapter-9"></a>
-Google Admob 오퍼월 사용하기에 필수 플러긴 추가하기
-
-```
-dependencies:
-  adforus_uad_adapter: ^1.0.1
-
-```
-
-***
-
-## 10. 파라미터 콜백 설정 <a id="chapter-10"></a>
+## 9. 파라미터 콜백 설정 <a id="chapter-9"></a>
 > 광고 참여가 정상적으로 완료된 경우, 매체사에서 등록 하신 콜백 URL로 암호화키를 전송해 드립니다.
 > <pre><b>CallBack url : 매체사 URL</b></pre>
 > <pre><b>Method : GET or POST (기본은 GET 방식이나 요청시 POST 방식으로도 가능합니다.</b></pre>
