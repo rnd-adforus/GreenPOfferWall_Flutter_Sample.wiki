@@ -12,7 +12,7 @@
 5. [iOS: 광고 추적 권한](#chapter-4)
 6. [iOS: http 통신 예외처리](#chapter-5)
 7. [Flutter: Plugin 사용법](#chapter-6)
-8. [(Optional) Application ID 설정 및 광고 최적화 설정](#chapter-7)
+8. [(Optional) 오퍼월 내 Google 광고 송출 설정](#chapter-7)
 9. [파라미터 콜백 설정](#chapter-8)
 
 
@@ -161,7 +161,7 @@ greenpSdkManager.navigateToOfferWall();
 * 오퍼월로 이동되지 않는 경우, 플러그인이 정상적으로 초기화되었는지 확인하는 것이 중요합니다.
 * 오퍼월 이동하는 함수입니다 `greenpSdkManager.navigateToOfferWall();`
 
-## 7. (Optional) 오퍼월 내 Google 광고 송출 설정 <a id="chapter-7"></a>
+## 7. (Optional)오퍼월 내 Google 광고 송출 설정 <a id="chapter-7"></a>
 
 <details><br>
 <summary><b>더보기</summary>
