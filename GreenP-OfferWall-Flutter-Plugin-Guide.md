@@ -343,7 +343,7 @@ GADApplicationIdentifier키 값에 Application Id를 입력하세요. (앱별 Ap
 
 ## 8. Flutter: Plugin 사용법 <a id="chapter-8"></a>
 
-pubspec.yaml에 플러그인 추가하기
+`pubspec.yaml`에 플러그인 추가하기
 
 ```
 dependencies:
