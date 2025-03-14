@@ -8,11 +8,11 @@
 ##  바로가기
 1. [Android: AndroidManifest.xml 권한 설정](#chapter-1)
 2. [Android: http 통신 예외처리](#chapter-2)
-3. [Android: Application ID 설정](#chapter-3)
+3. [(Optional) Android: Application ID 설정](#chapter-3)
 4. [iOS: Podfile 설정](#chapter-4)
 5. [iOS: 광고 추적 권한](#chapter-5)
 6. [iOS: http 통신 예외처리](#chapter-6)
-7. [iOS: Application ID 설정 및 광고 최적화 설정](#chapter-7)
+7. [(Optional) iOS: Application ID 설정 및 광고 최적화 설정](#chapter-7)
 8. [Flutter: Plugin 사용법](#chapter-8)
 9. [Flutter: UAD Adapter 사용법](#chapter-9)
 10. [파라미터 콜백 설정](#chapter-10)
@@ -52,15 +52,28 @@
 
 ***
 
-## 3. Android: Application ID 설정 <a id="chapter-3"></a>
-이 설정은 `adforus_uad_adapter`을 추가한 경우에만 필수입니다.
+## 3. (Optional) Android: Application ID 설정 <a id="chapter-3"></a>
 
-Google Offerwall SDK를 사용하여 AdMob 광고를 표시하려면, AndroidManifest.xml에 AdMob Application ID를 추가해야 합니다, 이 설정을 하지 않으면 앱이 실행되지 않습니다. 만약 `adforus_uad_adapter`을 추가하지 않았다면, 이 설정은 필요하지 않습니다
+<details><br>
+<summary><b>더보기</summary>
+오퍼월 UI 내에 Admob 광고는 Admob Mediation Adapter SDK 중 일부를 포함합니다.
+Admob 광고 게시를 위해 프로젝트의 `dependencies` 내에 `adforus_uad_adapter` 를 작성해주세요.
+
+* `adforus_uad_adapter` 버전:  [최신 버전 알아보기](https://pub.dev/packages/adforus_uad_adapter) 
+
+```
+dependencies:
+  adforus_uad_adapter: ^x.y.z #최신 버전알아보기
+
+```
+
+Google Offerwall SDK를 사용하여 AdMob 광고를 표시하려면, AndroidManifest.xml에 AdMob Application ID를 추가해야 합니다, 이 설정을 하지 않으면 앱이 실행되지 않습니다. 
+Application Id를 입력하세요. (앱별 Application ID를 Adforus 운영팀에 문의해주세요.)
 
 ```xml
 <manifest>
     <application>
-        <!-- 테세트 AdMob app ID: ca-app-pub-3940256099942544~3347511713 -->
+
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="ca-app-pub-xxxxxxxxxxxxxxxx~yyyyyyyyyy"/>
@@ -69,6 +82,9 @@ Google Offerwall SDK를 사용하여 AdMob 광고를 표시하려면, AndroidMan
 <manifest>
 
 ```
+
+<br>
+</details>
 
 ## 4. iOS: Podfile 설정 <a id="chapter-4"></a>
 
@@ -122,13 +138,26 @@ end
 </dict>
 ```
 
-## 7. iOS: Application ID 설정 및 광고 최적화 설정 <a id="chapter-7"></a>
-이 설정은 `adforus_uad_adapter`을 추가한 경우에만 필수입니다.
+## 7. (Optional) iOS: Application ID 설정 및 광고 최적화 설정 <a id="chapter-7"></a>
+
+<details><br>
+<summary><b>더보기</summary>
+오퍼월 UI 내에 Admob 광고는 Admob Mediation Adapter SDK 중 일부를 포함합니다.
+Admob 광고 게시를 위해 프로젝트의 `dependencies` 내에 `adforus_uad_adapter` 를 작성해주세요.
+
+* `adforus_uad_adapter` 버전:  [최신 버전 알아보기](https://pub.dev/packages/adforus_uad_adapter) 
+
+```
+dependencies:
+  adforus_uad_adapter: ^x.y.z #최신 버전알아보기
+
+```
+
 GADApplicationIdentifier키 값에 Application Id를 입력하세요. (앱별 Application ID를 Adforus 운영팀에 문의해주세요.)
 
 ```xml
 <key>GADApplicationIdentifier</key>  
-<string>ca-app-pub-3940256099942544~3347511713</string>  
+<string>ca-app-pub-xxxxxxxxxxxxxxxx~yyyyyyyyyy</string>  
 ```
 
 ### 광고 최적화를 위해 광고 추적 예외 설정에 필요한 값을 추가합니다. 아래 스니펫을 Info.plist에 포함하여 주세요.
@@ -336,6 +365,8 @@ GADApplicationIdentifier키 값에 Application Id를 입력하세요. (앱별 Ap
   </dict>
 </array>
 ```
+<br>
+</details>
 <br>
 </details>
 
