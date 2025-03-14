@@ -161,7 +161,7 @@ greenpSdkManager.navigateToOfferWall();
 * 오퍼월로 이동되지 않는 경우, 플러그인이 정상적으로 초기화되었는지 확인하는 것이 중요합니다.
 * 오퍼월 이동하는 함수입니다 `greenpSdkManager.navigateToOfferWall();`
 
-## 7. (Optional) Google Admob Application ID 설정  <a id="chapter-7"></a>
+## 7. (Optional) 오퍼월 내 Google 광고 송출 설정 <a id="chapter-7"></a>
 
 <details><br>
 <summary><b>더보기</summary>
