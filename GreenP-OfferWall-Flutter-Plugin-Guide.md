@@ -12,7 +12,7 @@
 5. [iOS: 광고 추적 권한](#chapter-4)
 6. [iOS: http 통신 예외처리](#chapter-5)
 7. [Flutter: Plugin 사용법](#chapter-6)
-8. [(Optional) iOS: Application ID 설정 및 광고 최적화 설정](#chapter-7)
+8. [(Optional) Application ID 설정 및 광고 최적화 설정](#chapter-7)
 9. [파라미터 콜백 설정](#chapter-8)
 
 
