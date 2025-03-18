@@ -107,10 +107,10 @@ end
 ## 6. Flutter: Plugin 사용법 <a id="chapter-6"></a>
 
 `pubspec.yaml`에 플러그인 추가하기
-* `adforus_greenp_plugin` 버전:  [최신 버전 알아보기](https://pub.dev/packages/adforus_greenp_plugin/changelog) 
+* `adforus_greenp_plugin` 버전:  [최신 버전 알아보기](https://pub.dev/packages/adforus_greenp_plugin) 
 ```
 dependencies:
-  adforus_greenp_plugin: ^1.0.4
+  adforus_greenp_plugin: ^x.y.z
 
 ```
 
