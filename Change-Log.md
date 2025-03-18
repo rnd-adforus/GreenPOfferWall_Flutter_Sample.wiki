@@ -1,3 +1,11 @@
+## 1.0.5
+
+* FIXED: Debug logging errors in release
+* iOS: Supporting UAD_KIT Adapter 1.2.0
+* iOS: Greenp Sdk Version Update (v 3.5.1).
+* Android: Greenp Sdk Version Update (v 3.5.5).
+
+
 ## 1.0.4
 
 * `java.lang.IllegalStateException: You need to use a Theme.AppCompat theme (or descendant) with this activity` 오류를 수정했습니다.
