@@ -118,31 +118,32 @@ dependencies:
 
 ```dart
 
-import 'package:greenp_plugin/greenp_plugin.dart
+import 'package:adforus_greenp_plugin/greenp_offer/greenp_manager.dart';
 
 GreenpSdkManager greenpSdkManager = GreenpSdkManager();
 
 ```
 * `import 'package:greenp_plugin/greenp_plugin.dart';` 이 코드는 플러그인을 임포트하는 줄입니다. 
 * `GreenpSdkManager greenpSdkManager = GreenpSdkManager();` 를 초기화하여 SDK를 설정합니다
-* `greenpSdkManager.initGreenpSDK` Plugin 초기화 함수 실행합니다
+* `greenpSdkManager.initializeSdk` Plugin 초기화 함수 실행합니다
 
 ```dart
-
-greenpSdkManager.initGreenpSDK(
-      appCode: Platform.isIOS ? GREENP_IOS_APP_CODE : GREENP_AOS_APP_CODE,
-      userId: USER_ID,
-      onFailed: (error) {
-        print("Initialize Error $error");
+greenpSdkManager.initializeSdk(
+      appId: Platform.isIOS ? "YOUR_IOS_CODE" : "YOUR_AOS_CODE",
+      userId: "YOUR_USER_ID",
+      onSuccess: () {
+      },
+      onFailed: (errorMessage) {
       },
     );
 ```
 
-### greenpSdkManager.initGreenpSDK 함수 필수 값
+### greenpSdkManager.initializeSdk 함수 필수 값
 
-* `appCode` `GREENP_IOS_APP_CODE` 또는 `GREENP_AOS_APP_CODE` 
+* `appId` `GREENP_IOS_APP_CODE` 또는 `GREENP_AOS_APP_CODE` 
 * `userId` `USER_ID` 사용자 아이디 값입니다
 * `onFailed`는 플러그인 초기화 실패 시 실행되는 함수입니다. 오류 메시지를 확인하기 위해 값을 반환합니다
+* `onSuccess`는 플러그인 초기화 성공 시 실행되는 함수입니다.
 
 ※ 유저 구분값 생성 규칙
 1. 각각의 유저별 고유한 값을 이용해야 합니다.
@@ -153,7 +154,14 @@ greenpSdkManager.initGreenpSDK(
 
 ```dart
 
-greenpSdkManager.navigateToOfferWall();
+greenpSdkManager.startOfferWallActivity(
+       onFailed: (String message) {
+                },
+
+       onLaunch: () {
+
+                },
+);
 
 ```
 
