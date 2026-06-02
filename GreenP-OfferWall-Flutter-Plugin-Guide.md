@@ -174,13 +174,17 @@ greenpSdkManager.startOfferWallActivity(
 <details><br>
 <summary><b>더보기</summary>
 오퍼월 UI 내에 Admob 광고는 Admob Mediation Adapter SDK 중 일부를 포함합니다.
-Admob 광고 게시를 위해 프로젝트의 `dependencies` 내에 `adforus_uad_adapter` 를 작성해주세요.
+Admob,Pangle, cubex(자사 RTB Exchanger) 광고 게시를 위해 프로젝트의 `dependencies` 내에 `adforus_uad_adapter` 를 작성해주세요.
 
 * `adforus_uad_adapter` 버전:  [최신 버전 알아보기](https://pub.dev/packages/adforus_uad_adapter) 
+* `adforus_cubex_adapter` 버전:  [최신 버전 알아보기](https://pub.dev/packages/adforus_cubex_adapter) 
+* `adforus_upan_adapter ` 버전:  [최신 버전 알아보기](https://pub.dev/packages/adforus_upan_adapter) 
 
 ```
 dependencies:
   adforus_uad_adapter: ^x.y.z #최신 버전알아보기
+  adforus_cubex_adapter: ^x.y.z #최신 버전알아보기
+  adforus_upan_adapter: ^x.y.z #최신 버전알아보기
 
 ```
 
